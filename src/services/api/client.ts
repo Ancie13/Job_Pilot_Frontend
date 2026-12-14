@@ -42,6 +42,26 @@ function readCsrfCookie() {
   return match ? decodeURIComponent(match[1]) : null;
 }
 
+interface CsrfBootstrapResponse {
+  csrfToken?: string;
+}
+
+async function readCsrfTokenFromResponse(response: Response): Promise<string | null> {
+  // Prefer an exposed header when present, then fall back to the JSON body.
+  const headerToken = response.headers.get("X-CSRFToken");
+  if (headerToken) return headerToken;
+
+  try {
+    const payload = (await response.json()) as CsrfBootstrapResponse | null;
+    if (payload && typeof payload.csrfToken === "string" && payload.csrfToken) {
+      return payload.csrfToken;
+    }
+  } catch {
+    // A missing or malformed body is recoverable: the cookie path may still work.
+  }
+  return null;
+}
+
 async function ensureCsrfToken() {
   csrfToken = readCsrfCookie() ?? csrfToken;
   if (csrfToken) return csrfToken;
@@ -53,10 +73,14 @@ async function ensureCsrfToken() {
     throw new ApiError(error instanceof Error ? error.message : "Network request failed", 0, error);
   }
   if (!response.ok) throw new ApiError("Could not prepare a secure request.", response.status);
-  csrfToken = readCsrfCookie();
+
+  // Local development and same-site deployments expose the CSRF cookie to
+  // JavaScript. Cross-site deployments cannot read a cookie scoped to the API
+  // host, so the backend also returns the masked token in its response.
+  csrfToken = readCsrfCookie() ?? (await readCsrfTokenFromResponse(response));
   if (!csrfToken) {
     throw new ApiError(
-      "The CSRF cookie is unavailable. Check the backend cookie domain and credentialed CORS settings.",
+      "The CSRF token is unavailable. Check the backend cookie domain and credentialed CORS settings.",
       0,
     );
   }
