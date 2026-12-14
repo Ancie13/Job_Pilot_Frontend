@@ -1,6 +1,6 @@
 # Backend integration
 
-Set `VITE_API_BASE_URL` to the Django origin for deployment. Local Vite development defaults to `http://localhost:8000`, matching `.env.example`. `apiClient` sends credentialed requests, keeps the access JWT in module memory, adds Bearer authorization, bootstraps and sends the Django CSRF token on unsafe requests, and retries a protected request once after rotating the HttpOnly refresh cookie. Startup initializes authentication through that refresh cookie; access tokens are not persisted in browser storage.
+The API origin is configured centrally in `src/services/api/config.ts`. Local development uses `http://localhost:8000` from `.env.development`; production builds use the Azure Django backend from `.env.production`. Every request, including CSRF bootstrap, authentication, token refresh, streaming chat, and OAuth start, goes through the same `apiBaseUrl`. Production builds reject relative or localhost overrides and fall back to the deployed API. `apiClient` sends credentialed requests, keeps the access JWT in module memory, adds Bearer authorization, bootstraps and sends the Django CSRF token on unsafe requests, and retries a protected request once after rotating the HttpOnly refresh cookie. Startup initializes authentication through that refresh cookie; access tokens are not persisted in browser storage.
 
 The frontend uses browser-history paths such as `/discover` and `/applications`; production hosting must serve `index.html` as the fallback for these client routes.
 

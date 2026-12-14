@@ -1,3 +1,5 @@
+import { apiBaseUrl } from "./config";
+
 export class ApiError extends Error {
   constructor(
     message: string,
@@ -9,8 +11,6 @@ export class ApiError extends Error {
   }
 }
 
-const configuredBaseUrl = import.meta.env.VITE_API_BASE_URL;
-const baseUrl = (configuredBaseUrl ?? (import.meta.env.DEV ? "http://localhost:8000" : "")).replace(/\/$/, "");
 const csrfPath = "/api/auth/csrf/";
 const refreshPath = "/api/auth/refresh/";
 const authPaths = new Set([
@@ -34,7 +34,7 @@ export function hasAccessToken() {
 }
 
 export function getApiUrl(path: string) {
-  return `${baseUrl}${path.startsWith("/") ? path : `/${path}`}`;
+  return `${apiBaseUrl}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
 function readCsrfCookie() {
@@ -48,7 +48,7 @@ async function ensureCsrfToken() {
 
   let response: Response;
   try {
-    response = await fetch(`${baseUrl}${csrfPath}`, { credentials: "include" });
+    response = await fetch(`${apiBaseUrl}${csrfPath}`, { credentials: "include" });
   } catch (error) {
     throw new ApiError(error instanceof Error ? error.message : "Network request failed", 0, error);
   }
@@ -105,7 +105,7 @@ async function send<T>(path: string, init: RequestInit, authenticated = true, on
 
   let response: Response;
   try {
-    response = await fetch(`${baseUrl}${path}`, {
+    response = await fetch(`${apiBaseUrl}${path}`, {
       ...init,
       body: bodyForFetch(init.body, headers),
       headers,
