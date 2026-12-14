@@ -383,3 +383,88 @@
 .profile-resume-row small {
   color: var(--muted);
 }
+
+.profile-repeater {
+  display: grid;
+  gap: 14.4px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.profile-repeater legend {
+  margin-bottom: 4px;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.profile-repeater-empty {
+  color: var(--muted);
+  font-size: 13.2px;
+}
+
+.profile-repeater-item {
+  display: grid;
+  gap: 12px;
+  padding: 16.8px;
+  background: var(--surface-2);
+  border: 1.2px solid var(--border);
+  border-radius: 12px;
+}
+
+.profile-repeater-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.profile-current {
+  display: flex;
+  align-items: center;
+  gap: 8.4px;
+  color: var(--muted);
+  font-size: 13.2px;
+}
+
+.profile-current input {
+  accent-color: var(--purple);
+}
+
+.profile-repeater-remove {
+  justify-self: start;
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 12px;
+}
+
+.profile-repeater-add {
+  justify-self: start;
+}
+
+.profile-repeater .form-field-error {
+  color: #ff9aa5;
+  font-size: 12px;
+}
+
+.language-proficiency-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.language-proficiency-row select {
+  width: 100%;
+  min-height: 45.6px;
+  padding: 10px 12px;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1.2px solid var(--border);
+  border-radius: 9px;
+  font: inherit;
+  font-size: 14.4px;
+}
+
+.language-proficiency-row select:focus {
+  border-color: var(--purple);
+  outline: none;
+}

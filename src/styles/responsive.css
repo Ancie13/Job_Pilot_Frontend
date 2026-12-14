@@ -553,6 +553,10 @@
   .profile-strength small {
     display: none;
   }
+  .profile-repeater-grid,
+  .language-proficiency-list {
+    grid-template-columns: 1fr;
+  }
 }
 @media (max-width: 912px) {
   .matching-detail-grid {

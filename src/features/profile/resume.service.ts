@@ -34,3 +34,22 @@ export async function uploadResume(file: File) {
 export function setPrimaryResume(id: number) {
   return apiClient.post<ResumeRecord>(`/api/resumes/${id}/set-primary/`, {});
 }
+
+export function downloadResume(id: number) {
+  return apiClient.get<Blob>(`/api/resumes/${id}/download/`);
+}
+
+export function deleteResume(id: number) {
+  return apiClient.delete(`/api/resumes/${id}/`);
+}
+
+export function retryResume(id: number) {
+  return apiClient.post<ResumeRecord>(`/api/resumes/${id}/retry/`, {});
+}
+
+export function applyResumeSuggestions(id: number, fields: string[]) {
+  return apiClient.post<{ applied: string[]; skipped: string[] }>(
+    `/api/resumes/${id}/apply-suggestions/`,
+    { fields },
+  );
+}

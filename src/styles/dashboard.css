@@ -292,3 +292,41 @@
 .dashboard-recent-list { display: grid; gap: 14px; padding: 4px 20px 20px; }
 .dashboard-recent-list > div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--border-soft); padding-bottom: 10px; }
 .dashboard-recent-list span { color: var(--muted); }
+
+.dashboard-next-steps {
+  display: grid;
+  gap: 12px;
+  padding: 4px 20px 20px;
+}
+.dashboard-next-steps > div {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-soft);
+}
+.dashboard-next-steps > div > span:first-child {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+.dashboard-next-steps b {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.dashboard-next-steps small {
+  color: var(--muted);
+  font-size: 11px;
+}
+.dashboard-next-steps > div > span:last-child {
+  flex: none;
+  max-width: 45%;
+  color: var(--orange);
+  font-size: 11px;
+  text-align: right;
+}
+.dashboard-next-steps .is-past {
+  color: var(--muted-2);
+}

@@ -389,6 +389,13 @@
   background: rgba(139, 92, 246, 0.025);
   border: 1.2px dashed #504464;
   border-radius: 14.4px;
+  transition:
+    border-color 0.16s ease,
+    background 0.16s ease;
+}
+.drop-zone.dragging {
+  background: var(--purple-soft);
+  border-color: var(--purple-2);
 }
 .drop-zone > span:first-child {
   width: 52.8px;
